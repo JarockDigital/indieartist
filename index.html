@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brent Faiyaz — Icon</title>
+  <meta name="description" content="Official artist smart link, audio snippet preview, tour dates, and booking." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" id="header-artist-name">Brent Faiyaz</a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#listen" class="nav-link">Listen</a>
+        <a href="#socials" class="nav-link" id="nav-socials-link">Socials</a>
+        <a href="#tour" class="nav-link" id="nav-tour-link">Tour</a>
+        <a href="#booking" class="nav-link nav-link-accent" id="header-booking-link">Booking</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-backdrop" aria-hidden="true">
+        <img id="hero-backdrop-img" class="hero-backdrop-img" src="icon.jpg" alt="" />
+      </div>
+
+      <div class="container hero-container">
+        <div class="title-block reveal-item">
+          <h1 class="artist-title" id="artist-name">Brent Faiyaz</h1>
+          <p class="release-subtitle" id="release-subtitle">Icon · 10-Track LP &amp; 2026 Arena Run</p>
+        </div>
+
+        <div class="hero-grid">
+          <div class="cover-column reveal-item">
+            <div class="cover-frame">
+              <img id="cover-art-img" class="cover-art-img" src="icon.jpg" alt="Artist release cover artwork" hidden />
+              <canvas id="cover-art-canvas" class="cover-art-canvas" width="900" height="900" aria-label="Generated release artwork"></canvas>
+            </div>
+            <div class="cover-meta-strip">
+              <span class="mono-tag" id="hero-location">Columbia, MD</span>
+              <span class="mono-tag" id="hero-release-tag">Icon · Feb 13, 2026</span>
+            </div>
+          </div>
+
+          <div class="hero-details">
+            <div class="player-deck reveal-item" id="listen" aria-label="Track snippet player">
+              <div class="player-top">
+                <button type="button" id="play-toggle-btn" class="play-circle-btn" aria-label="Play 20s snippet" aria-pressed="false">
+                  <span class="play-icon-wrap" id="play-icon-wrap" aria-hidden="true">
+                    <i data-lucide="play" class="icon-sm"></i>
+                  </span>
+                </button>
+                <div class="track-meta">
+                  <div class="track-title" id="track-title">Have To (Snippet)</div>
+                  <div class="track-album" id="track-album">Icon · 2026</div>
+                </div>
+                <div class="time-readout">
+                  <span id="current-time">0:00</span>
+                  <span aria-hidden="true">/</span>
+                  <span id="total-time">0:20</span>
+                </div>
+              </div>
+
+              <div id="waveform" class="waveform-container" aria-label="Interactive audio waveform"></div>
+              <p class="player-note" id="player-source-note"></p>
+            </div>
+
+            <div class="streaming-list reveal-item" id="streaming-grid" aria-label="Primary music platforms"></div>
+
+            <p class="artist-bio reveal-item" id="artist-bio"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="socials-section" id="socials" aria-labelledby="socials-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <h2 class="section-title" id="socials-heading">Socials</h2>
+        </div>
+        <div class="socials-grid reveal-item" id="socials-grid"></div>
+      </div>
+    </section>
+
+    <section class="tour-section" id="tour" aria-labelledby="tour-heading">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <h2 class="section-title" id="tour-heading">Tour Dates</h2>
+          <button type="button" id="expand-all-btn" class="text-toggle-btn" aria-expanded="false">Expand all</button>
+        </div>
+        <div class="tour-list" id="tour-list" role="list"></div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="booking" aria-labelledby="booking-heading">
+      <div class="container booking-grid reveal-item">
+        <div class="booking-copy">
+          <h2 class="section-title" id="booking-heading">Booking &amp; Inquiries</h2>
+          <p class="booking-text" id="booking-description">For live performance routing, festival holds, and press inquiries, reach management directly.</p>
+        </div>
+        <div class="booking-actions">
+          <a id="booking-email-link" class="booking-email" href="#booking">booking@isosupremacy.com</a>
+          <div class="booking-btn-row">
+            <button type="button" id="copy-email-btn" class="secondary-btn">
+              <i data-lucide="copy" class="icon-xs" aria-hidden="true"></i>
+              <span id="copy-email-label">Copy email</span>
+            </button>
+            <a id="official-site-link" class="secondary-btn" href="#top" target="_blank" rel="noopener noreferrer">
+              <i data-lucide="globe" class="icon-xs" aria-hidden="true"></i>
+              <span>Official site</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">© 2026 Brent Faiyaz · Lost Kids / ISO Supremacy</span>
+      <span class="footer-links" id="footer-links"></span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
