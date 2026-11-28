@@ -16,6 +16,10 @@ const ARTIST_CONFIG = {
   releaseSubtitle: "Icon · 10-Track LP & 2026 Arena Run",
   bio: "Independent R&B vocalist and producer Christopher Wood, known professionally as Brent Faiyaz, pairs unvarnished late-night songwriting with stark analog production. Executive produced by Raphael Saadiq, his third studio album Icon (released February 13, 2026 via ISO Supremacy / UnitedMasters) features the #1 Adult R&B single \"Have To\" and anchors a three-city US arena run.",
   footerCopy: "© 2026 Brent Faiyaz · Lost Kids / ISO Supremacy",
+  agencyCredit: {
+    label: "Site by JAROCK DIGITAL",
+    url: "mailto:jarockdigital@gmail.com",
+  },
 
   colorTheme: {
     bg: "#0F0C0A",
@@ -74,6 +78,16 @@ const ARTIST_CONFIG = {
       ticketUrl: "https://www.ticketmaster.com/brent-faiyaz-tickets/artist/2429666",
     },
   ],
+
+  upcomingDrop: {
+    sectionTitle: "Upcoming Drop",
+    navLabel: "Drop",
+    title: "Next Single & Merch Capsule",
+    date: "Coming Soon",
+    notes: "Follow on Spotify or Apple Music to catch the next release first.",
+    ctaLabel: "Pre-Save / Follow",
+    ctaUrl: "", // Falls back to Spotify link if left blank
+  },
 
   links: {
     spotify: "https://open.spotify.com/artist/3tlXnStJ1fFhdScmQeLpuG",
@@ -262,6 +276,15 @@ function hydrateContent(config) {
     footerLinks.appendChild(a);
   });
 
+  const creditEl = document.getElementById("agency-credit-link");
+  if (creditEl && config.agencyCredit?.url) {
+    creditEl.textContent = config.agencyCredit.label || "Site by JAROCK DIGITAL";
+    creditEl.href = config.agencyCredit.url;
+    creditEl.hidden = false;
+  } else if (creditEl) {
+    creditEl.hidden = true;
+  }
+
   // Cover Art & Ambient Backdrop
   const img = document.getElementById("cover-art-img");
   const backdropImg = document.getElementById("hero-backdrop-img");
@@ -290,20 +313,63 @@ function hydrateContent(config) {
 function renderTourDates(config) {
   const tourSection = document.getElementById("tour");
   const navTourLink = document.getElementById("nav-tour-link");
-  const showTour = Boolean(config.sections.showTourDates && config.tourDates?.length);
-  tourSection.hidden = !showTour;
-  navTourLink.hidden = !showTour;
-  if (!showTour) return;
-
+  const tourHeading = document.getElementById("tour-heading");
   const listEl = document.getElementById("tour-list");
+  const upcomingDropEl = document.getElementById("upcoming-drop");
   const expandAllBtn = document.getElementById("expand-all-btn");
+
+  const showTour = Boolean(config.sections.showTourDates && config.tourDates?.length);
+  const hasUpcomingDrop = Boolean(config.upcomingDrop && config.upcomingDrop.title);
+
+  if (!showTour && !hasUpcomingDrop) {
+    tourSection.hidden = true;
+    navTourLink.hidden = true;
+    return;
+  }
+
+  tourSection.hidden = false;
+  navTourLink.hidden = false;
+
+  if (!showTour && hasUpcomingDrop) {
+    const drop = config.upcomingDrop;
+    tourHeading.textContent = drop.sectionTitle || "Upcoming Drop";
+    navTourLink.textContent = drop.navLabel || "Drop";
+    expandAllBtn.hidden = true;
+    listEl.hidden = true;
+    listEl.innerHTML = "";
+    upcomingDropEl.hidden = false;
+    const dropCtaUrl = drop.ctaUrl || config.links.spotify || config.links.officialSite;
+    upcomingDropEl.innerHTML = `
+      <div>
+        <h3 class="upcoming-drop-title">${drop.title}</h3>
+        ${drop.date ? `<div class="upcoming-drop-meta">${drop.date}</div>` : ""}
+        ${drop.notes ? `<p class="upcoming-drop-notes">${drop.notes}</p>` : ""}
+      </div>
+      ${
+        dropCtaUrl
+          ? `<a class="tour-ticket-link" href="${dropCtaUrl}" target="_blank" rel="noopener noreferrer">
+              <span>${drop.ctaLabel || "Pre-Save"}</span>
+              <i data-lucide="arrow-up-right" class="icon-xs" aria-hidden="true"></i>
+            </a>`
+          : ""
+      }
+    `;
+    return;
+  }
+
+  tourHeading.textContent = "Tour Dates";
+  navTourLink.textContent = "Tour";
+  expandAllBtn.hidden = false;
+  listEl.hidden = false;
+  upcomingDropEl.hidden = true;
+  upcomingDropEl.innerHTML = "";
   listEl.innerHTML = "";
 
   const panels = [];
 
   config.tourDates.forEach((stop, index) => {
     const item = document.createElement("div");
-    item.className = "tour-item reveal-item";
+    item.className = "tour-item";
     item.setAttribute("role", "listitem");
 
     const panelId = `tour-panel-${index}`;
@@ -341,6 +407,11 @@ function renderTourDates(config) {
         <i data-lucide="ticket" class="icon-xs" aria-hidden="true"></i>
       </a>
     `;
+
+    const ticketLink = panel.querySelector(".tour-ticket-link");
+    if (ticketLink) {
+      ticketLink.addEventListener("click", (e) => e.stopPropagation());
+    }
 
     btn.addEventListener("click", () => {
       const isExpanded = btn.getAttribute("aria-expanded") === "true";
@@ -568,61 +639,72 @@ function initCopyEmail(config) {
   };
 }
 
-function initMotion() {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reducedMotion) return;
+function initShareButton(config) {
+  const shareBtn = document.getElementById("share-link-btn");
+  const shareLabel = document.getElementById("share-link-label");
+  if (!shareBtn || !shareLabel) return;
 
-  let lenis = null;
-  if (typeof window.Lenis !== "undefined") {
-    lenis = new window.Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      touchMultiplier: 1.4,
-    });
+  shareBtn.onclick = async () => {
+    const shareUrl = window.location.href.startsWith("http")
+      ? window.location.href
+      : config.links.officialSite || config.links.spotify;
+    const shareData = {
+      title: `${config.name} — ${config.coverArt.title || "Listen"}`,
+      text: `Listen to ${config.audioPreview.trackTitle} by ${config.name}`,
+      url: shareUrl,
+    };
 
-    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-      anchor.addEventListener("click", (e) => {
-        const targetId = anchor.getAttribute("href");
-        if (!targetId || targetId === "#") return;
-        const targetEl = document.querySelector(targetId);
-        if (targetEl && !targetEl.hidden) {
-          e.preventDefault();
-          lenis.scrollTo(targetEl, { offset: -54 });
-        }
-      });
-    });
-  }
-
-  if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-    window.gsap.registerPlugin(window.ScrollTrigger);
-
-    if (lenis) {
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add((time) => lenis.raf(time * 1000));
-      window.gsap.ticker.lagSmoothing(0);
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
     }
 
-    const heroItems = document.querySelectorAll(".hero-section .reveal-item");
-    window.gsap.from(heroItems, {
-      y: 18,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.07,
-      ease: "power3.out",
-      clearProps: "transform",
-    });
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      shareLabel.textContent = "Copied";
+      setTimeout(() => {
+        shareLabel.textContent = "Share";
+      }, 1800);
+    } catch {
+      shareLabel.textContent = "Link ready";
+      setTimeout(() => {
+        shareLabel.textContent = "Share";
+      }, 1800);
+    }
+  };
+}
 
-    document.querySelectorAll(".socials-section .reveal-item, .tour-section .reveal-item, .booking-section .reveal-item").forEach((el) => {
-      window.gsap.from(el, {
-        y: 18,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power2.out",
-        clearProps: "transform",
-        scrollTrigger: { trigger: el, start: "top 88%", once: true },
-      });
-    });
+function initMotion() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducedMotion || typeof window.Lenis === "undefined") return;
+
+  const lenis = new window.Lenis({
+    duration: 1.05,
+    smoothWheel: true,
+    touchMultiplier: 1.4,
+  });
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
   }
+  requestAnimationFrame(raf);
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const targetId = anchor.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+      const targetEl = document.querySelector(targetId);
+      if (targetEl && !targetEl.hidden) {
+        e.preventDefault();
+        lenis.scrollTo(targetEl, { offset: -54 });
+      }
+    });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -631,6 +713,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTourDates(ARTIST_CONFIG);
   initWavesurferPlayer(ARTIST_CONFIG);
   initCopyEmail(ARTIST_CONFIG);
+  initShareButton(ARTIST_CONFIG);
   if (window.lucide) window.lucide.createIcons();
   initMotion();
 });

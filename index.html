@@ -29,13 +29,13 @@
       </div>
 
       <div class="container hero-container">
-        <div class="title-block reveal-item">
+        <div class="title-block">
           <h1 class="artist-title" id="artist-name">Brent Faiyaz</h1>
           <p class="release-subtitle" id="release-subtitle">Icon · 10-Track LP &amp; 2026 Arena Run</p>
         </div>
 
         <div class="hero-grid">
-          <div class="cover-column reveal-item">
+          <div class="cover-column">
             <div class="cover-frame">
               <img id="cover-art-img" class="cover-art-img" src="icon.jpg" alt="Artist release cover artwork" hidden />
               <canvas id="cover-art-canvas" class="cover-art-canvas" width="900" height="900" aria-label="Generated release artwork"></canvas>
@@ -47,7 +47,7 @@
           </div>
 
           <div class="hero-details">
-            <div class="player-deck reveal-item" id="listen" aria-label="Track snippet player">
+            <div class="player-deck" id="listen" aria-label="Track snippet player">
               <div class="player-top">
                 <button type="button" id="play-toggle-btn" class="play-circle-btn" aria-label="Play 20s snippet" aria-pressed="false">
                   <span class="play-icon-wrap" id="play-icon-wrap" aria-hidden="true">
@@ -58,10 +58,16 @@
                   <div class="track-title" id="track-title">Have To (Snippet)</div>
                   <div class="track-album" id="track-album">Icon · 2026</div>
                 </div>
-                <div class="time-readout">
-                  <span id="current-time">0:00</span>
-                  <span aria-hidden="true">/</span>
-                  <span id="total-time">0:20</span>
+                <div class="player-top-actions">
+                  <div class="time-readout">
+                    <span id="current-time">0:00</span>
+                    <span aria-hidden="true">/</span>
+                    <span id="total-time">0:20</span>
+                  </div>
+                  <button type="button" id="share-link-btn" class="share-btn" aria-label="Share promo link">
+                    <i data-lucide="share-2" class="icon-xs" aria-hidden="true"></i>
+                    <span id="share-link-label">Share</span>
+                  </button>
                 </div>
               </div>
 
@@ -69,9 +75,9 @@
               <p class="player-note" id="player-source-note"></p>
             </div>
 
-            <div class="streaming-list reveal-item" id="streaming-grid" aria-label="Primary music platforms"></div>
+            <div class="streaming-list" id="streaming-grid" aria-label="Primary music platforms"></div>
 
-            <p class="artist-bio reveal-item" id="artist-bio"></p>
+            <p class="artist-bio" id="artist-bio"></p>
           </div>
         </div>
       </div>
@@ -79,25 +85,26 @@
 
     <section class="socials-section" id="socials" aria-labelledby="socials-heading">
       <div class="container">
-        <div class="section-header reveal-item">
+        <div class="section-header">
           <h2 class="section-title" id="socials-heading">Socials</h2>
         </div>
-        <div class="socials-grid reveal-item" id="socials-grid"></div>
+        <div class="socials-grid" id="socials-grid"></div>
       </div>
     </section>
 
     <section class="tour-section" id="tour" aria-labelledby="tour-heading">
       <div class="container">
-        <div class="section-header reveal-item">
+        <div class="section-header">
           <h2 class="section-title" id="tour-heading">Tour Dates</h2>
           <button type="button" id="expand-all-btn" class="text-toggle-btn" aria-expanded="false">Expand all</button>
         </div>
         <div class="tour-list" id="tour-list" role="list"></div>
+        <div class="upcoming-drop" id="upcoming-drop" hidden></div>
       </div>
     </section>
 
     <section class="booking-section" id="booking" aria-labelledby="booking-heading">
-      <div class="container booking-grid reveal-item">
+      <div class="container booking-grid">
         <div class="booking-copy">
           <h2 class="section-title" id="booking-heading">Booking &amp; Inquiries</h2>
           <p class="booking-text" id="booking-description">For live performance routing, festival holds, and press inquiries, reach management directly.</p>
@@ -122,12 +129,13 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span id="footer-copy">© 2026 Brent Faiyaz · Lost Kids / ISO Supremacy</span>
-      <span class="footer-links" id="footer-links"></span>
+      <div class="footer-right">
+        <span class="footer-links" id="footer-links"></span>
+        <a id="agency-credit-link" class="agency-credit" href="mailto:jarockdigital@gmail.com" target="_blank" rel="noopener noreferrer">Site by JAROCK DIGITAL</a>
+      </div>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://unpkg.com/wavesurfer.js@7/dist/wavesurfer.min.js"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
